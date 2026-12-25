@@ -53,3 +53,9 @@ verilate(test_alu
     TOP_MODULE alu
     VERILATOR_ARGS -Wall
 )
+
+# ===== 自动化测试（CTest） =====
+enable_testing()
+add_test(NAME pc      COMMAND test_pc)
+add_test(NAME regfile COMMAND test_regfile)
+add_test(NAME alu     COMMAND test_alu)
