@@ -40,3 +40,16 @@ verilate(test_regfile
     TOP_MODULE regfile
     VERILATOR_ARGS -Wall
 )
+
+# ===== 积木 4：alu 模块测试 =====
+set(ALU_SRCS rtl/alu/alu.sv)
+
+add_executable(test_alu sim/tests/test_alu.cpp)
+target_compile_features(test_alu PRIVATE cxx_std_20)
+
+verilate(test_alu
+    SOURCES ${ALU_SRCS}
+    PREFIX Valu
+    TOP_MODULE alu
+    VERILATOR_ARGS -Wall
+)
