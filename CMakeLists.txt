@@ -53,9 +53,23 @@ verilate(test_alu
     TOP_MODULE alu
     VERILATOR_ARGS -Wall
 )
+# ===== 积木 5：imm_gen 模块测试 =====
+
+set(IMM_SRCS rtl/decoder/imm_gen.sv)
+
+add_executable(test_imm sim/tests/test_imm.cpp)
+target_compile_features(test_imm PRIVATE cxx_std_20)
+
+verilate(test_imm
+    SOURCES ${IMM_SRCS}
+    PREFIX Vimm_gen
+    TOP_MODULE imm_gen
+    VERILATOR_ARGS -Wall
+)
 
 # ===== 自动化测试（CTest） =====
 enable_testing()
 add_test(NAME pc      COMMAND test_pc)
 add_test(NAME regfile COMMAND test_regfile)
 add_test(NAME alu     COMMAND test_alu)
+add_test(NAME imm_gen COMMAND test_imm)
