@@ -27,3 +27,16 @@ verilate(test_pc
     TRACE
     VERILATOR_ARGS -Wall
 )
+
+# ===== 积木 3：regfile 模块测试 =====
+set(REGFILE_SRCS rtl/regfile/regfile.sv)
+
+add_executable(test_regfile sim/tests/test_regfile.cpp)
+target_compile_features(test_regfile PRIVATE cxx_std_20)
+
+verilate(test_regfile
+    SOURCES ${REGFILE_SRCS}
+    PREFIX Vregfile
+    TOP_MODULE regfile
+    VERILATOR_ARGS -Wall
+)
