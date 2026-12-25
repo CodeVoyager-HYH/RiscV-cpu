@@ -67,9 +67,30 @@ verilate(test_imm
     VERILATOR_ARGS -Wall
 )
 
+# ===== 积木 6：RV64I 单周期 CPU v1 测试 =====
+set(CPU_SRCS
+    rtl/cpu/cpu_top.sv
+    rtl/cpu/pc.sv
+    rtl/decoder/decoder.sv
+    rtl/decoder/imm_gen.sv
+    rtl/regfile/regfile.sv
+    rtl/alu/alu.sv
+)
+
+add_executable(test_cpu_v1 sim/tests/test_cpu_v1.cpp)
+target_compile_features(test_cpu_v1 PRIVATE cxx_std_20)
+
+verilate(test_cpu_v1
+    SOURCES ${CPU_SRCS}
+    PREFIX Vcpu_top
+    TOP_MODULE cpu_top
+    VERILATOR_ARGS -Wall
+)
+
 # ===== 自动化测试（CTest） =====
 enable_testing()
 add_test(NAME pc      COMMAND test_pc)
 add_test(NAME regfile COMMAND test_regfile)
 add_test(NAME alu     COMMAND test_alu)
 add_test(NAME imm_gen COMMAND test_imm)
+add_test(NAME cpu_v1  COMMAND test_cpu_v1)
