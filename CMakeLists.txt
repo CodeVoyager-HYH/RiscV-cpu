@@ -1,8 +1,9 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.27)
 project(rv64_linux_cpu LANGUAGES CXX)
 
 find_package(verilator REQUIRED)
 
+# ===== 积木 1：smoke 测试 =====
 add_executable(sim_smoke sim/sim_main.cpp)
 target_compile_features(sim_smoke PUBLIC cxx_std_20)
 
@@ -10,5 +11,19 @@ verilate(sim_smoke
     SOURCES rtl/smoke.sv
     PREFIX Vsmoke
     TOP_MODULE smoke
+    VERILATOR_ARGS -Wall
+)
+
+# ===== 积木 2：pc 模块测试 =====
+set(PC_SRCS rtl/cpu/pc.sv)
+
+add_executable(test_pc sim/tests/test_pc.cpp)
+target_compile_features(test_pc PRIVATE cxx_std_20)
+
+verilate(test_pc
+    SOURCES ${PC_SRCS}
+    PREFIX Vpc
+    TOP_MODULE pc
+    TRACE
     VERILATOR_ARGS -Wall
 )
